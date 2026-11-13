@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D2143">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%230D2143'/%3E%3Crect x='12' y='36' width='40' height='5' rx='2.5' fill='%23E7C07C'/%3E%3Crect x='12' y='24' width='26' height='5' rx='2.5' fill='%23F3EEDC'/%3E%3C/svg%3E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="주담대 금리">
+<meta property="og:title" content="주담대 금리 비교 — 전 금융권">
+<meta property="og:description" content="17개 상품을 기관별 기준일과 함께. 최저~최고 범위와 월 상환액을 한 화면에서.">
+<meta property="og:type" content="website">
+<meta name="description" content="전 금융권 주택담보대출 금리를 기관별 기준일과 함께 비교. 2026년 11월 13일 확인.">
+<title>주담대 금리 — 전 금융권 비교</title>
+<style>
+:root{
+  --navy:#0D2143; --navy-deep:#091830; --navy-mid:#122A52;
+  --ivory:#F3EEDC; --paper:#F4F2E9; --card:#FCFAF2;
+  --ink:#151A1E; --ink-soft:#4A5158; --line:#DED8C6;
+  --mark:#C2412A; --blue:#1D3B7A; --green:#1F5B45; --amber:#A9761B; --purple:#5E3F98;
+  --r:14px;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+html,body{overflow-x:hidden; max-width:100%}
+html{scrollbar-width:none}
+html::-webkit-scrollbar{width:0; height:0; display:none}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  font-size:15px; line-height:1.55; letter-spacing:-0.01em;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace; font-variant-numeric:tabular-nums}
+.wrap{padding:0 18px}
+a{color:inherit}
+
+/* ---------- sticky head ---------- */
+.hd{position:sticky; top:0; z-index:30; background:rgba(13,33,67,.97); color:var(--ivory);
+  backdrop-filter:saturate(180%) blur(12px); -webkit-backdrop-filter:saturate(180%) blur(12px);
+  border-bottom:1px solid rgba(243,238,220,.14); padding:11px 18px calc(11px + env(safe-area-inset-top)) 18px;
+  padding-top:calc(11px + env(safe-area-inset-top));}
+.hd-row{display:flex; align-items:center; justify-content:space-between; gap:10px}
+.hd-t{font-size:15px; font-weight:700; letter-spacing:-0.02em}
+.hd-s{font-size:10.5px; color:rgba(243,238,220,.62); margin-top:1px; letter-spacing:0}
+.hd-d{font-size:10px; color:#E7C07C; text-align:right; line-height:1.35; letter-spacing:0}
+.hd-d b{display:block; font-size:12px; font-weight:700}
+
+/* ---------- hero ---------- */
+.hero{background:var(--navy); color:var(--ivory); padding:20px 18px 26px; position:relative; overflow:hidden}
+.hero::after{content:""; position:absolute; right:-70px; top:-70px; width:220px; height:220px;
+  border-radius:50%; background:radial-gradient(circle,rgba(231,192,124,.13),transparent 68%)}
+.eyebrow{font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:rgba(243,238,220,.55); margin-bottom:10px}
+.hero-n{display:flex; align-items:baseline; gap:3px; line-height:1}
+.hero-n .num{font-size:56px; font-weight:700; letter-spacing:-0.045em; font-variant-numeric:tabular-nums}
+.hero-n .u{font-size:20px; font-weight:500; color:#E7C07C}
+.hero-l{font-size:13px; color:rgba(243,238,220,.78); margin-top:6px}
+.hero-l b{color:#E7C07C; font-weight:700}
+.pair{display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:18px}
+.pair > div{background:rgba(243,238,220,.07); border:1px solid rgba(243,238,220,.13); border-radius:11px; padding:11px 12px}
+.pair .k{font-size:10.5px; color:rgba(243,238,220,.6); letter-spacing:0}
+.pair .v{font-size:21px; font-weight:700; letter-spacing:-0.03em; margin-top:2px; font-variant-numeric:tabular-nums}
+.pair .s{font-size:10px; color:rgba(243,238,220,.5); margin-top:1px}
+
+
+/* ---------- live clock ---------- */
+.clk-lab{display:flex; align-items:center; gap:7px; font-size:9.5px; letter-spacing:.2em;
+  text-transform:uppercase; color:rgba(243,238,220,.55)}
+.pulse{width:6px; height:6px; border-radius:50%; background:#E7C07C; flex:0 0 auto;
+  animation:pl 2.2s ease-out infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(231,192,124,.55)}70%{box-shadow:0 0 0 9px rgba(231,192,124,0)}100%{box-shadow:0 0 0 0 rgba(231,192,124,0)}}
+.clk{display:flex; align-items:baseline; margin-top:8px; color:var(--ivory);
+  font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;
+  font-size:57px; font-weight:700; letter-spacing:-0.05em; line-height:1;
+  font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1}
+.clk .cln{align-self:center; position:relative; flex:0 0 auto; width:.2em; height:1em; margin:0 .01em;
+  animation:blink 1.9s ease-in-out infinite}
+.clk .cln::before,.clk .cln::after{content:""; position:absolute; left:50%; margin-left:-2.5px;
+  width:5px; height:5px; border-radius:50%; background:#E7C07C}
+.clk .cln::before{top:26%}
+.clk .cln::after{top:56%}
+.clk .sec{color:#E7C07C; font-size:33px; letter-spacing:-0.035em; margin-left:2px}
+@keyframes blink{0%,100%{opacity:.75}50%{opacity:.22}}
+.clk-date{margin-top:8px; font-size:12px; color:rgba(243,238,220,.68); letter-spacing:0}
+.clk-track{height:2px; background:rgba(243,238,220,.15); border-radius:99px; margin-top:14px; overflow:hidden}
+.clk-track i{display:block; height:100%; width:0; border-radius:99px;
+  background:linear-gradient(90deg,rgba(231,192,124,.3),#E7C07C)}
+.clk-sync{display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+  margin-top:9px; font-size:11px; color:rgba(243,238,220,.55); letter-spacing:0}
+.clk-sync b{color:rgba(243,238,220,.9); font-weight:700; font-variant-numeric:tabular-nums}
+.clk-sync .ago{color:#E7C07C; font-weight:600}
+.hero-div{height:1px; background:rgba(243,238,220,.14); margin:17px 0 15px}
+.revline{font-size:12.5px; color:rgba(243,238,220,.72); margin-top:13px; letter-spacing:-0.01em}
+.revline b{color:#E7C07C}
+@media (prefers-reduced-motion:reduce){
+  .pulse,.clk .cln{animation:none}
+}
+
+/* ---------- section ---------- */
+.sec{padding:26px 0 4px}
+.sec-h{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:13px}
+.sec-h h2{font-size:17px; margin:0; letter-spacing:-0.025em; font-weight:700}
+.sec-h .n{font-size:10px; color:var(--ink-soft); letter-spacing:.08em}
+.lede{font-size:12px; color:var(--ink-soft); margin:-6px 0 14px; line-height:1.6}
+
+/* ---------- filter ---------- */
+.chips{display:flex; gap:7px; overflow-x:auto; padding:2px 18px 10px; margin:0 -18px; width:calc(100% + 36px);
+  scrollbar-width:none; -webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto; border:1px solid var(--line); background:var(--card); color:var(--ink-soft);
+  font-size:12.5px; font-weight:600; padding:8px 14px; border-radius:999px; letter-spacing:-0.01em}
+.chip[aria-pressed="true"]{background:var(--navy); border-color:var(--navy); color:var(--ivory)}
+
+/* ---------- cards ---------- */
+.list{display:flex; flex-direction:column; gap:9px}
+.rc{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:13px 14px 11px;
+  position:relative; overflow:hidden}
+.rc:active{background:#F8F5EA}
+.rc-top{display:flex; align-items:flex-start; justify-content:space-between; gap:10px}
+.rc-n{font-size:15px; font-weight:700; letter-spacing:-0.025em; line-height:1.3}
+.rc-p{font-size:11.5px; color:var(--ink-soft); margin-top:2px; line-height:1.4}
+.rc-tag{flex:0 0 auto; font-size:9.5px; font-weight:700; padding:3px 8px; border-radius:5px; letter-spacing:0;
+  border:1px solid currentColor; white-space:nowrap; margin-top:1px}
+.tier-policy{color:var(--green)} .tier-bank{color:var(--blue)}
+.tier-region{color:var(--purple)} .tier-nonbank{color:var(--amber)}
+.rc-rate{display:flex; align-items:baseline; gap:6px; margin-top:11px}
+.rc-min{font-size:27px; font-weight:700; letter-spacing:-0.04em; font-variant-numeric:tabular-nums; line-height:1}
+.rc-max{font-size:13px; color:var(--ink-soft); font-variant-numeric:tabular-nums}
+.rc-max b{color:var(--ink); font-weight:600}
+.rc-dash{font-size:12px; color:var(--ink-soft); margin:0 1px}
+.track{height:7px; background:#E8E3D3; border-radius:99px; margin-top:11px; position:relative; overflow:hidden}
+.bar{position:absolute; top:0; bottom:0; border-radius:99px; background:var(--blue)}
+.bar.var{background:var(--mark)}
+.track.na{background:transparent; border-top:1px dashed #C9C0A8; height:0; margin-top:14px}
+.rc-foot{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:9px}
+.rc-src{font-size:10.5px; color:var(--ink-soft); display:flex; align-items:center; gap:5px; min-width:0}
+.rc-src .dot{width:4px; height:4px; border-radius:50%; background:#B9B09A; flex:0 0 auto}
+.rc-src em{font-style:normal; color:var(--mark); font-weight:700; white-space:nowrap}
+.rc-link{font-size:11px; font-weight:700; color:var(--blue); text-decoration:none; padding:5px 0 5px 8px; white-space:nowrap}
+.na-note{font-size:11px; color:var(--ink-soft); margin-top:8px}
+
+/* ---------- calc ---------- */
+.calc{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:16px 15px 15px}
+.fld{margin-bottom:13px}
+.fld:last-child{margin-bottom:0}
+.lbl{font-size:11px; font-weight:700; color:var(--ink-soft); letter-spacing:0; margin-bottom:6px; display:flex; justify-content:space-between}
+.lbl span{font-weight:600; color:var(--mark); font-variant-numeric:tabular-nums}
+.btns{display:flex; gap:6px; flex-wrap:wrap}
+.btn{flex:1 1 0; min-width:0; border:1px solid var(--line); background:#fff; color:var(--ink-soft);
+  font-size:12.5px; font-weight:600; padding:9px 4px; border-radius:9px; letter-spacing:-0.01em}
+.btn[aria-pressed="true"]{background:var(--navy); border-color:var(--navy); color:var(--ivory)}
+.range{-webkit-appearance:none; appearance:none; width:100%; height:26px; background:transparent; margin:0}
+.range::-webkit-slider-runnable-track{height:5px; background:#E4DFCE; border-radius:99px}
+.range::-webkit-slider-thumb{-webkit-appearance:none; width:26px; height:26px; margin-top:-10.5px;
+  border-radius:50%; background:var(--navy); border:3px solid var(--card); box-shadow:0 1px 5px rgba(13,33,67,.32)}
+.range::-moz-range-track{height:5px; background:#E4DFCE; border-radius:99px}
+.range::-moz-range-thumb{width:20px; height:20px; border-radius:50%; background:var(--navy); border:3px solid var(--card)}
+.out{background:var(--navy); color:var(--ivory); border-radius:11px; padding:14px 15px; margin-top:14px}
+.out .k{font-size:10.5px; color:rgba(243,238,220,.62)}
+.out .v{font-size:28px; font-weight:700; letter-spacing:-0.04em; margin-top:1px; line-height:1.15; font-variant-numeric:tabular-nums}
+.out .v small{font-size:14px; font-weight:600; color:rgba(243,238,220,.8); margin-left:3px}
+.out .sub{font-size:11px; color:rgba(243,238,220,.6); margin-top:5px; display:flex; justify-content:space-between; gap:8px}
+.out .sub b{color:#E7C07C}
+
+/* ---------- inversion ---------- */
+.inv{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:15px}
+.inv-line{display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid #EDE8D8}
+.inv-line:last-of-type{border-bottom:0}
+.inv-k{flex:1; font-size:13px; font-weight:600; letter-spacing:-0.02em}
+.inv-k small{display:block; font-size:10px; color:var(--ink-soft); font-weight:400; margin-top:1px}
+.inv-v{font-size:19px; font-weight:700; font-variant-numeric:tabular-nums; letter-spacing:-0.03em}
+.inv-v i{font-size:10px; font-style:normal; font-weight:700; margin-left:5px; padding:2px 5px; border-radius:4px}
+.up{color:var(--mark); background:rgba(194,65,42,.09)}
+.dn{color:var(--blue); background:rgba(29,59,122,.09)}
+.inv-concl{margin-top:11px; padding-top:12px; border-top:1px dashed var(--line); font-size:12px; color:var(--ink-soft); line-height:1.6}
+.inv-concl b{color:var(--ink)}
+
+/* ---------- footer ---------- */
+.ft{margin-top:30px; padding:20px 18px calc(28px + env(safe-area-inset-bottom)); background:var(--navy-deep); color:rgba(243,238,220,.72); font-size:11.5px; line-height:1.72}
+.ft h3{font-size:12px; color:var(--ivory); margin:0 0 8px; letter-spacing:.02em}
+.ft p{margin:0 0 10px}
+.ft p:last-child{margin-bottom:0}
+.ft b{color:#E7C07C}
+.ft .sep{height:1px; background:rgba(243,238,220,.14); margin:14px 0}
+.warn{border-left:2px solid var(--mark); padding-left:11px; color:rgba(243,238,220,.85)}
+</style>
+</head>
+<body>
+
+<div class="hd">
+  <div class="hd-row">
+    <div>
+      <div class="hd-t">주담대 금리 비교</div>
+      <div class="hd-s">전 금융권 17개 상품</div>
+    </div>
+    <div class="hd-d">최종 갱신<b id="lastSync">2026.11.13 23:00</b></div>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="clk-lab"><span class="pulse"></span>서울 · 지금</div>
+  <div class="clk" id="clk" aria-live="off"><span id="ckH">--</span><i class="cln"></i><span id="ckM">--</span><i class="cln"></i><span class="sec" id="ckS">--</span></div>
+  <div class="clk-date" id="ckDate">&nbsp;</div>
+  <div class="clk-track"><i id="ckBar"></i></div>
+  <div class="clk-sync">
+    <span>표의 마지막 확인 <b id="syncAt">11/13 23:00</b></span>
+    <span class="ago" id="syncAgo">—</span>
+  </div>
+
+  <div class="hero-div"></div>
+
+  <div class="pair">
+    <div>
+      <div class="k">5대 은행 5년 고정</div>
+      <div class="v"><span data-row="big5-fixed">4.41</span></div>
+      <div class="s">최저 기준</div>
+    </div>
+    <div>
+      <div class="k">5대 은행 6개월 변동</div>
+      <div class="v"><span data-row="big5-var">4.42</span></div>
+      <div class="s">최저 기준</div>
+    </div>
+  </div>
+  <div class="revline">3주 만에 뒤집힌 폭 <b><span id="gapNum">0.01</span>%p</b> · 5년 고정 &lt; 6개월 변동</div>
+</section>
+
+<div class="wrap">
+  <section class="sec">
+    <div class="sec-h"><h2>금리 공시판</h2><span class="n">낮은 순</span></div>
+    <p class="lede">아래 숫자는 <b>최저~최고 범위</b>입니다. 최저는 우대조건을 최대한 반영한 값이라, 실제 승인 금리는 보통 범위의 위쪽에 가깝습니다.</p>
+    <div class="chips" id="chips">
+      <button class="chip" data-f="all" aria-pressed="true">전체</button>
+      <button class="chip" data-f="policy" aria-pressed="false">정책모기지</button>
+      <button class="chip" data-f="bank" aria-pressed="false">1금융</button>
+      <button class="chip" data-f="region" aria-pressed="false">지방은행</button>
+      <button class="chip" data-f="nonbank" aria-pressed="false">2금융</button>
+    </div>
+    <div class="list" id="list"></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><h2>월 상환액 계산</h2><span class="n">원리금균등</span></div>
+    <p class="lede">같은 금액이라도 금리 0.5%p 차이가 30년 동안 얼마인지 바로 보여줄 수 있습니다.</p>
+    <div class="calc">
+      <div class="fld">
+        <div class="lbl">대출 금액 <span id="amtTxt">4억원</span></div>
+        <div class="btns" id="amts">
+          <button class="btn" data-a="200000000">2억</button>
+          <button class="btn" data-a="300000000">3억</button>
+          <button class="btn" data-a="400000000" aria-pressed="true">4억</button>
+          <button class="btn" data-a="500000000">5억</button>
+          <button class="btn" data-a="600000000">6억</button>
+        </div>
+      </div>
+      <div class="fld">
+        <div class="lbl">기간 <span id="termTxt">30년</span></div>
+        <div class="btns" id="terms">
+          <button class="btn" data-t="20">20년</button>
+          <button class="btn" data-t="30" aria-pressed="true">30년</button>
+          <button class="btn" data-t="40">40년</button>
+          <button class="btn" data-t="50">50년</button>
+        </div>
+      </div>
+      <div class="fld">
+        <div class="lbl">금리 <span id="rateTxt">4.42%</span></div>
+        <input class="range" type="range" id="rate" min="2.5" max="9" step="0.01" value="4.42" aria-label="금리">
+      </div>
+      <div class="out">
+        <div class="k">월 상환액</div>
+        <div class="v"><span id="pay">—</span><small>원</small></div>
+        <div class="sub"><span>총 이자 <b id="intTot">—</b></span><span>총 상환 <b id="payTot">—</b></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><h2>3주 만에 뒤집힌 표</h2><span class="n">10/22 → 11/10</span></div>
+    <div class="inv">
+      <div class="inv-line">
+        <div class="inv-k">5년 고정<small>10/22 4.63 → 11/10 4.41</small></div>
+        <div class="inv-v">4.41<i class="dn">-0.22</i></div>
+      </div>
+      <div class="inv-line">
+        <div class="inv-k">6개월 변동<small>10/22 4.41 → 11/10 4.42</small></div>
+        <div class="inv-v">4.42<i class="up">+0.01</i></div>
+      </div>
+      <div class="inv-concl">
+        금융채 5년물이 3주 만에 <b>0.282%p</b> 내렸고, 변동형 기준인 COFIX는 올랐습니다. 그 결과 <b>고정형이 변동형보다 싼</b> 구간이 열렸습니다. 통상 변동형이 유리하다는 통념과 반대입니다.
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer class="ft">
+  <h3>이 표를 읽는 방법</h3>
+  <p>숫자마다 <b>각자의 기준일</b>이 붙어 있습니다. 공시 주기가 기관마다 다르기 때문입니다 — COFIX 연동 상품은 월 1회, 은행 자사 공시는 일 단위, 5대 은행 집계는 주 1회 갱신됩니다. 그래서 한 줄로 "오늘 기준"이라 쓰지 않았습니다. 카드마다 마지막으로 확인한 날짜를 적었습니다.</p>
+  <div class="sep"></div>
+  <p class="warn"><b>금리는 조건에 따라 달라집니다.</b> 표의 최저금리는 우대조건을 최대한 반영한 값이고, 최고금리는 우대 미적용 기준입니다. 실제 적용 금리는 신용등급·담보가치·거래실적·상환방식에 따라 결정되며, 이 표만으로 확정할 수 없습니다.</p>
+  <div class="sep"></div>
+  <p>자료: 은행연합회 소비자포털, 금융감독원 금융상품한눈에, 한국주택금융공사, 각 기관 자사 금리공시. 지표금리: 금융투자협회 채권정보센터.</p>
+  <p style="color:rgba(243,238,220,.45)">최종 갱신 <span id="lastSync2">2026.11.13 23:00</span> · 참고용 자료이며 투자·대출 권유가 아닙니다.</p>
+</footer>
+
+<script>
+
+/* ============ 실시간 시계 (KST) ============ */
+var ckH = document.getElementById('ckH'), ckM = document.getElementById('ckM'),
+    ckS = document.getElementById('ckS'), ckDate = document.getElementById('ckDate'),
+    ckBar = document.getElementById('ckBar'), syncAgoEl = document.getElementById('syncAgo');
+var DAYS = ['일','월','화','수','목','금','토'];
+var syncStamp = '';
+
+function pad2(n){ return n < 10 ? '0' + n : '' + n; }
+
+/* 시청자 로컬 시간대와 무관하게 항상 서울 시각 */
+function kstNow(){
+  var d = new Date();
+  return new Date(Date.now() + d.getTimezoneOffset() * 60000 + 9 * 3600000);
+}
+
+function agoText(stamp){
+  var m = String(stamp).match(/^(\d{4})\.(\d{2})\.(\d{2})\s+(\d{2}):(\d{2})$/);
+  if (!m) return '';
+  var t = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4] - 9, +m[5]);  /* 스탬프는 KST 고정 */
+  var min = Math.floor((Date.now() - t) / 60000);
+  if (min < 1) return '방금 확인';
+  if (min < 60) return min + '분 전';
+  var h = Math.floor(min / 60);
+  if (h < 24) return h + '시간 전';
+  return Math.floor(h / 24) + '일 전';
+}
+
+function shortStamp(v){
+  return String(v).replace(/^\d{4}\./, '').replace('.', '/').slice(0, 11);
+}
+
+function paintSync(){
+  var v = syncStamp || SNAPSHOT_AT;
+  var at = document.getElementById('syncAt');
+  if (at) at.textContent = shortStamp(v);
+  if (syncAgoEl) syncAgoEl.textContent = agoText(v);
+}
+
+function tickClock(){
+  var d = kstNow();
+  ckH.textContent = pad2(d.getHours());
+  ckM.textContent = pad2(d.getMinutes());
+  ckS.textContent = pad2(d.getSeconds());
+  ckDate.textContent = d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + DAYS[d.getDay()] + '요일';
+  ckBar.style.width = ((d.getSeconds() + d.getMilliseconds() / 1000) / 60 * 100).toFixed(2) + '%';
+  if (d.getSeconds() === 0) paintSync();
+}
+
+/* ============ 데이터 ============ */
+var SCALE_MIN = 1.5, SCALE_MAX = 7.5;
+var ROWS = [
+  { key:'didimdol', n:'디딤돌대출 (일반)', p:'구입자금 · 10~30년 · 소득별 차등', min:2.85, max:4.15, type:'fixed', tier:'policy',
+    src:{ label:'HF · 마이홈', who:'공시', url:'https://www.myhome.go.kr/hws/portal/cont/selectSteppingStoneLoanView.do' } },
+  { key:'newborn', n:'신생아 특례 디딤돌', p:'특례금리 5년 고정 · 최대 4억원', min:1.80, max:4.50, type:'fixed', tier:'policy',
+    src:{ label:'마이홈', who:'공시', url:'https://www.myhome.go.kr/hws/portal/cont/selectBabySpecialCaseStepStoneLoneView.do' } },
+  { key:'akkime', n:'아낌e 보금자리론', p:'10~50년 만기별 고정 · 전자약정', min:5.00, max:5.30, type:'fixed', tier:'policy',
+    src:{ label:'HF', who:'11/09 공시', url:'http://www.hf.go.kr/ko/sub01/sub01_01_04.do' } },
+  { key:'ubogum', n:'u-보금자리론', p:'10~50년 만기별 고정', min:5.10, max:5.40, type:'fixed', tier:'policy',
+    src:{ label:'HF', who:'11/09 공시', url:'http://www.hf.go.kr/ko/sub01/sub01_01_04.do' } },
+  { key:'big5-fixed', n:'5대 시중은행', p:'KB·신한·하나·우리·NH · 5년 고정', min:4.41, max:6.39, type:'fixed', tier:'bank',
+    src:{ label:'금융권 집계', who:'11/10 보도', url:'https://nwww.newsis.com/view/NISX20261109_0003861082' } },
+  { key:'big5-var', n:'5대 시중은행', p:'6개월 변동 · COFIX 연동', min:4.42, max:6.48, type:'var', tier:'bank',
+    src:{ label:'금융권 집계', who:'11/10 보도', url:'https://nwww.newsis.com/view/NISX20261109_0003861082' } },
+  { key:'kakao', n:'카카오뱅크', p:'5년 변동 · 비대면', min:4.861, max:6.692, type:'var', tier:'bank',
+    src:{ label:'자사 공시', who:'11/13 기준', url:'https://www.kakaobank.com/products/mortgageLoan' } },
+  { key:'toss', n:'토스뱅크', p:'6개월 변동 · 비대면', min:4.41, max:8.94, type:'var', tier:'bank',
+    src:{ label:'자사 공시', who:'11/13 기준', url:'https://www.tossbank.com/product-service/loans/mortgage-loan' } },
+  { key:'im', n:'iM뱅크 (구 대구은행)', p:'장기모기지론 · 코픽스6개월 변동', min:4.45, max:5.55, type:'var', tier:'region',
+    src:{ label:'자사 금리공시', who:'11/12 기준', url:'https://www.imbank.co.kr/fnl_ebz_42010_loan.act' } },
+  { key:'kn', n:'BNK경남은행', p:'BNK모바일주택담보대출 · 변동', min:4.76, max:7.14, type:'var', tier:'region',
+    src:{ label:'자사 공시', who:'금감원 공시', url:'https://m.knbank.co.kr/ib20/mnu/MBWSFM040101000' } },
+  { key:'jb', n:'JB전북은행', p:'JB해피홈론 · COFIX/CD 연동', min:4.90, max:6.90, type:'var', tier:'region',
+    src:{ label:'자사 공시', who:'금감원 공시', url:'https://www.jbbank.co.kr/loan_hous_mrtg_home.act' } },
+  { key:'busan', n:'BNK부산은행', p:'BNK행복스케치 모기지론 · 변동', min:4.89, max:7.63, type:'var', tier:'region',
+    src:{ label:'자사 공시', who:'11/13 기준', url:'https://www.busanbank.co.kr/ib20/mnu/FPMPDTDT0000001?FPCD=0010400004' } },
+  { key:'gj', n:'광주은행', p:'KJB셀렉트 주택담보대출 · 변동', min:5.40, max:6.40, type:'var', tier:'region',
+    src:{ label:'자사 공시', who:'금감원 공시', url:'https://www.kjbank.com/ib20/mnu/FPMLOAN040000' } },
+  { key:'insurance', n:'보험사 (삼성·한화·교보생명)', p:'자사 고정·변동 옵션 · 최장 40년', min:null, max:null, type:'all', tier:'nonbank',
+    src:{ label:'각 사 공시', who:'개별 확인', url:'https://www.samsunglife.com/individual/products/loan/detail/F34820' } },
+  { key:'savings', n:'저축은행', p:'아파트 담보 · 상품별 편차 큼', min:null, max:null, type:'all', tier:'nonbank',
+    src:{ label:'금융상품한눈에', who:'개별 확인', url:'https://finlife.fss.or.kr/finlife/ldng/houseMrtg/list.do?menuNo=700007' } },
+  { key:'coop', n:'상호금융 (농협·신협·수협)', p:'조합별 고시 · 지역 편차', min:null, max:null, type:'all', tier:'nonbank',
+    src:{ label:'농협 · 신협', who:'조합별', url:'https://www.nonghyup.com/introduce/interest/loan2.do' } },
+  { key:'kfcc', n:'새마을금고', p:'금고별 고시', min:null, max:null, type:'all', tier:'nonbank',
+    src:{ label:'금융상품한눈에', who:'개별 확인', url:'https://finlife.fss.or.kr/finlife/ldng/houseMrtg/list.do?menuNo=700007' } }
+];
+
+var TIER = { policy:'정책', bank:'1금융', region:'지방', nonbank:'2금융' };
+var SNAPSHOT_AT = '2026.11.13 23:00';
+var SHEET_CSV_URL = '';   /* ← 게시된 CSV 주소를 넣으면 값이 자동 갱신됩니다 */
+
+var filter = 'all';
+
+/* ============ 렌더 ============ */
+function pct(v){ return (v - SCALE_MIN) / (SCALE_MAX - SCALE_MIN) * 100; }
+
+function card(r){
+  var tierCls = 'tier-' + r.tier;
+  var has = r.min !== null && r.max !== null;
+  var lo = has ? Math.max(0, pct(r.min)) : 0;
+  var hi = has ? Math.min(100, pct(r.max)) : 0;
+  var h = '';
+  h += '<div class="rc">';
+  h +=   '<div class="rc-top"><div>';
+  h +=     '<div class="rc-n">' + r.n + '</div>';
+  h +=     '<div class="rc-p">' + r.p + '</div>';
+  h +=   '</div><span class="rc-tag ' + tierCls + '">' + (TIER[r.tier] || '') + '</span></div>';
+
+  if (has){
+    h += '<div class="rc-rate"><span class="rc-min">' + r.min.toFixed(2) + '</span>'
+       + '<span class="rc-dash">~</span><span class="rc-max"><b>' + r.max.toFixed(2) + '</b>%</span></div>';
+    h += '<div class="track"><span class="bar' + (r.type === 'var' ? ' var' : '') + '" style="left:' + lo + '%;width:' + Math.max(2, hi - lo) + '%"></span></div>';
+  } else {
+    h += '<div class="na-note">금리 범위가 상품·조합별로 달라 개별 공시로 확인해야 합니다.</div>';
+    h += '<div class="track na"></div>';
+  }
+
+  h += '<div class="rc-foot"><span class="rc-src"><span class="dot"></span>' + r.src.label + ' <em>' + r.src.who + '</em></span>';
+  h += '<a class="rc-link" href="' + r.src.url + '" target="_blank" rel="noopener">원문 &rsaquo;</a></div>';
+  h += '</div>';
+  return h;
+}
+
+function render(){
+  var rows = ROWS.filter(function(r){ return filter === 'all' || r.tier === filter; });
+  rows = rows.slice().sort(function(a, b){
+    if (a.min === null && b.min === null) return 0;
+    if (a.min === null) return 1;
+    if (b.min === null) return -1;
+    return a.min - b.min;
+  });
+  document.getElementById('list').innerHTML = rows.map(card).join('');
+}
+
+/* ============ 지표 ============ */
+function map(){ var m = {}; ROWS.forEach(function(r){ m[r.key] = r; }); return m; }
+
+function paintHeadline(){
+  var m = map();
+  Array.prototype.forEach.call(document.querySelectorAll('[data-row]'), function(el){
+    var r = m[el.getAttribute('data-row')];
+    if (!r || r.min === null) return;
+    el.textContent = r.min.toFixed(2);
+  });
+  var f = m['big5-fixed'], v = m['big5-var'];
+  if (f && v && f.min !== null && v.min !== null){
+    var d = Math.abs(v.min - f.min);
+    document.getElementById('gapNum').textContent = d.toFixed(2);
+  }
+}
+
+/* ============ 계산기 ============ */
+var st = { amt:400000000, term:30, rate:4.42 };
+
+function won(n){
+  if (n >= 100000000){
+    var eok = n / 100000000;
+    return (eok % 1 === 0 ? eok : eok.toFixed(1)) + '억원';
+  }
+  if (n >= 10000) return Math.round(n / 10000).toLocaleString('ko-KR') + '만원';
+  return Math.round(n).toLocaleString('ko-KR') + '원';
+}
+
+function calc(){
+  var p = st.amt, n = st.term * 12, r = st.rate / 100 / 12;
+  var pay = r === 0 ? p / n : p * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+  var tot = pay * n;
+  document.getElementById('pay').textContent = Math.round(pay).toLocaleString('ko-KR');
+  document.getElementById('intTot').textContent = won(tot - p);
+  document.getElementById('payTot').textContent = won(tot);
+}
+
+document.getElementById('amts').addEventListener('click', function(e){
+  var b = e.target.closest('.btn'); if (!b) return;
+  st.amt = Number(b.dataset.a);
+  Array.prototype.forEach.call(this.children, function(c){ c.setAttribute('aria-pressed', String(c === b)); });
+  document.getElementById('amtTxt').textContent = won(st.amt);
+  calc();
+});
+
+document.getElementById('terms').addEventListener('click', function(e){
+  var b = e.target.closest('.btn'); if (!b) return;
+  st.term = Number(b.dataset.t);
+  Array.prototype.forEach.call(this.children, function(c){ c.setAttribute('aria-pressed', String(c === b)); });
+  document.getElementById('termTxt').textContent = st.term + '년';
+  calc();
+});
+
+document.getElementById('rate').addEventListener('input', function(){
+  st.rate = Number(this.value);
+  document.getElementById('rateTxt').textContent = st.rate.toFixed(2) + '%';
+  calc();
+});
+
+document.getElementById('chips').addEventListener('click', function(e){
+  var b = e.target.closest('.chip'); if (!b) return;
+  filter = b.dataset.f;
+  Array.prototype.forEach.call(this.children, function(c){ c.setAttribute('aria-pressed', String(c === b)); });
+  render();
+});
+
+/* ============ 시트 연동 (선택) ============ */
+function parseCSV(text){
+  text = String(text).replace(/^\uFEFF/, '');
+  var rows = [], cur = [], val = '', q = false, i, c;
+  for (i = 0; i < text.length; i++){
+    c = text.charAt(i);
+    if (q){
+      if (c === '"'){ if (text.charAt(i + 1) === '"'){ val += '"'; i++; } else { q = false; } }
+      else { val += c; }
+    } else if (c === '"'){ q = true; }
+    else if (c === ','){ cur.push(val); val = ''; }
+    else if (c === '\n'){ cur.push(val); rows.push(cur); cur = []; val = ''; }
+    else if (c !== '\r'){ val += c; }
+  }
+  if (val !== '' || cur.length){ cur.push(val); rows.push(cur); }
+  return rows.filter(function(r){ return r.join('').trim() !== ''; });
+}
+
+function numOrNull(v){
+  var t = String(v == null ? '' : v).trim();
+  if (!t || t === '-') return null;
+  var n = parseFloat(t.replace(/[^0-9.\-]/g, ''));
+  return isNaN(n) ? null : n;
+}
+
+function stamp(v){
+  var t = String(v == null ? '' : v).trim();
+  if (!t) return '';
+  return t.replace(/^(\d{4})-(\d{2})-(\d{2})/, '$1.$2.$3').replace('T', ' ').slice(0, 16);
+}
+
+function setSync(v){ syncStamp = v; lastEls.forEach(function(e){ if (e) e.textContent = v; }); paintSync(); }
+
+var lastEls = [document.getElementById('lastSync'), document.getElementById('lastSync2')];
+
+function applySheet(text){
+  var grid = parseCSV(text);
+  if (grid.length < 2) return 0;
+  var head = grid[0].map(function(h){ return String(h).trim().toLowerCase(); });
+  function at(n){ return head.indexOf(n); }
+  var ix = { key:at('key'), name:at('name'), prod:at('product'), type:at('type'), tier:at('tier'),
+             min:at('min'), max:at('max'), sl:at('src_label'), sd:at('src_date'),
+             su:at('src_url'), up:at('updated'), on:at('on') };
+  if (ix.key < 0) return 0;
+  var m = map(), latest = '', hits = 0;
+  grid.slice(1).forEach(function(c){
+    var r = m[String(c[ix.key] || '').trim()];
+    if (!r) return;
+    if (ix.on >= 0 && /^(n|no|off|false|0)$/i.test(String(c[ix.on] || '').trim())) return;
+    if (ix.min >= 0){
+      var a = String(c[ix.min] == null ? '' : c[ix.min]).trim();
+      r.min = a === '' ? null : numOrNull(a);
+    }
+    if (ix.max >= 0){
+      var b = String(c[ix.max] == null ? '' : c[ix.max]).trim();
+      r.max = b === '' ? null : numOrNull(b);
+    }
+    if (ix.name >= 0 && String(c[ix.name] || '').trim()) r.n = String(c[ix.name]).trim();
+    if (ix.prod >= 0 && String(c[ix.prod] || '').trim()) r.p = String(c[ix.prod]).trim();
+    if (ix.type >= 0){
+      var ty = String(c[ix.type] || '').trim().toLowerCase();
+      if (ty === 'fixed' || ty === 'var' || ty === 'all') r.type = ty;
+    }
+    if (ix.tier >= 0){
+      var tr = String(c[ix.tier] || '').trim().toLowerCase();
+      if (TIER[tr]) r.tier = tr;
+    }
+    if (ix.sl >= 0 && String(c[ix.sl] || '').trim()) r.src.label = String(c[ix.sl]).trim();
+    if (ix.sd >= 0 && String(c[ix.sd] || '').trim()) r.src.who = String(c[ix.sd]).trim();
+    if (ix.su >= 0 && String(c[ix.su] || '').trim()) r.src.url = String(c[ix.su]).trim();
+    var u = ix.up >= 0 ? stamp(c[ix.up]) : '';
+    if (u && u > latest) latest = u;
+    hits++;
+  });
+  if (latest) setSync(latest);
+  return hits;
+}
+
+function runSheet(){
+  var q = null;
+  try { q = new URLSearchParams(location.search).get('sheet'); } catch(e){}
+  var url = (q || SHEET_CSV_URL || '').trim();
+  if (!url) return;
+  if (/docs\.google\.com\/spreadsheets\/d\/e\//i.test(url) && !/[?&]output=/i.test(url)){
+    url += (url.indexOf('?') > -1 ? '&' : '?') + 'output=csv';
+  }
+  if (/docs\.google\.com\/spreadsheets\/d\/(?!e\/)/i.test(url)) return;
+  fetch(url, { cache: 'no-store' })
+    .then(function(res){ if (!res.ok) throw new Error('HTTP ' + res.status); return res.text(); })
+    .then(function(txt){
+      if (!applySheet(txt)) throw new Error('key 매칭 실패');
+      render(); paintHeadline();
+    })
+    .catch(function(){ setSync(SNAPSHOT_AT); });
+}
+
+/* ============ 부팅 ============ */
+render();
+paintHeadline();
+calc();
+tickClock();
+paintSync();
+setInterval(tickClock, 200);
+runSheet();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
